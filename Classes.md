@@ -83,3 +83,40 @@ data class MediaItem(val title: String, val thumbUrl: String)
 val mediaItem = MediaItem("Title", "url")
 val (title, url)= mediaItem
 ```
+- There is a difference between how class works with and without `data` keyword. 
+ - `==` operator is not overriden in the class so it compares object identifiers and return false
+ - `==` operator is overriden in data class and it compares properties of the class and returns true when you compares 2 objects of same class
+ - `===` operator is used in Kotlin to compare objects since they are different objects, it returns false
+ - data class has another function called `copy`, which helps change the value of only a single variable. If we do it in Java, we have to specify all variables and change only the one which is needed but Kotlin has a better way to help (when there are 7-10 properties in a class.
+![Data Class](https://github.com/hennasingh/MyPlayer/blob/master/images/data_classes_func.PNG)
+
+ - The iteration in data class is also easier, we could mention the parameters directly instead of the class name as shown below
+```
+data class User(val name:String, val age: Int)
+fun test(list: List<User>){
+
+    for ((name, age) in list){
+        print(name)
+        print(age)
+    }
+}
+```
+### Optimizations over Java
+- Kotlin converts getters and setters into properties, for example if in a class there are variables that have getter and setter method, Kotlin access them as properties
+```
+title.text = item.title //setting a property
+val title = title.text  //getting a property
+```
+- The anonymous definition of a function we do in Java is much easier done in Kotlin like
+```
+//Java Code
+ itemView.setOnClickListener(object: View.OnClickListener {
+   override fun onClick(v: View?) {
+       toast("View Clicked")
+   })
+
+//Kotlin Code
+   itemView.setOnClickListener{
+     toast("hello")
+  }
+```
